@@ -1,0 +1,89 @@
+
+
+
+
+curl -fsSL https://ollama.com/install.sh | sh
+
+
+
+ollama serve
+
+	ollama pull llama3.1
+
+ollama run llama3.1
+
+export OPENAI_API_KEY=dummy
+
+
+sudo apt update -y
+sudo apt install -y docker.io nano lsof
+
+sudo systemctl start docker
+sudo systemctl enable docker
+
+sudo usermod -aG docker $USER
+
+
+
+# For AMD64 / x86_64
+[ $(uname -m) = x86_64 ] && curl -Lo ./kind https://kind.sigs.k8s.io/dl/v0.31.0/kind-linux-amd64
+# For ARM64
+[ $(uname -m) = aarch64 ] && curl -Lo ./kind https://kind.sigs.k8s.io/dl/v0.31.0/kind-linux-arm64
+chmod +x ./kind
+sudo mv ./kind /usr/local/bin/kind
+
+ sudo apt update
+sudo apt install nodejs npm -y
+
+npx -y kubernetes-mcp-server@latest
+ 
+ 
+ 
+ curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"
+chmod +x kubectl
+sudo mv kubectl /usr/local/bin/
+kind create cluster
+
+curl -fsSL https://raw.githubusercontent.com/kagent-dev/kagent/main/scripts/get-kagent | bash
+export PATH=$PATH:$HOME/.kagent/bin
+
+sudo snap install helm --classic
+
+kagent install --profile demo
+
+
+helm upgrade --install kagent oci://ghcr.io/kagent-dev/kagent/helm/kagent \
+  -n kagent \
+  --set providers.default=ollama \
+  --set providers.ollama.host=34.100.141.155:11434 \
+  --set providers.ollama.model=llama3.1 \
+  --set kagent-tools.tools.enabledTools[0]=k8s
+  
+  	
+  
+  kubectl patch modelconfig default-model-config \
+  -n kagent \
+  --type merge \
+  -p '{
+    "spec": {
+      "ollama": {
+        "host": "34.100.141.155:11434"
+      }
+    }
+  }'
+  
+kubectl rollout restart deployment kagent-controller -n kagent
+kubectl rollout restart deployment k8s-agent -n kagent
+
+kubectl exec -it -n kagent deployment/k8s-agent -- sh
+env | grep OLLAMA
+
+
+  
+  kagent dashboard
+
+  kubectl port-forward -n kagent service/kagent-ui 8082:8080 --address 0.0.0.0
+
+
+Get available Kubernetes API resources
+
